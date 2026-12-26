@@ -136,5 +136,6 @@
  "demo_native_caps": "שלום",
  "lang_menu": "שפה",
  "noa_alt": "נועה, הפרזנטורית של KeyClarify, מחייכת ליד מחשב נייד",
- "noa_cap": "נועה, הפרזנטורית של KeyClarify"
+ "noa_cap": "נועה, הפרזנטורית של KeyClarify",
+ "ft_by": "פותח על ידי <b style=\"color:var(--ink)\">גיא מלכה, רועיקום</b>"
 }

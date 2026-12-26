@@ -136,5 +136,6 @@
  "demo_native_caps": "ДРУГ",
  "lang_menu": "Язык",
  "noa_alt": "Ноа, ведущая KeyClarify, улыбается за ноутбуком",
- "noa_cap": "Ноа, лицо KeyClarify"
+ "noa_cap": "Ноа, лицо KeyClarify",
+ "ft_by": "Разработано: <b style=\"color:var(--ink)\">Guy Malka, Roeicom</b>"
 }
