@@ -212,8 +212,7 @@ section.community{background:var(--he-soft);border-top:0}
 /* final cta + share */
 .final{text-align:start}
 .final .ctas{margin-top:32px}
-.final-grid{display:grid;gap:40px;align-items:center}
-@media (min-width:860px){.final-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.hero-side{display:flex;flex-direction:column;gap:24px}
 .noa{margin:0}
 .noa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 .noa figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
@@ -272,6 +271,11 @@ footer a:hover{color:var(--ink)}
       <a class="free-link" href="#community"><b>KeyClarify مجاني للجميع. وإلى الأبد.</b> بلا فترة تجريبية، بلا ترخيص وبلا تسجيل. ولا حاجة للتصريح بأي شيء. <u>لماذا هو مجاني</u></a>
     </div>
 
+    <div class="hero-side">
+    <figure class="noa">
+     <img src="../noa.jpg" width="1100" height="684" alt="نوعا، مقدّمة KeyClarify، تبتسم أمام حاسوب محمول" fetchpriority="high" decoding="async">
+     <figcaption>نوعا، وجه KeyClarify</figcaption>
+    </figure>
     <figure class="demo">
       <div class="screen" aria-hidden="true">
         <div class="said" id="said">&nbsp;</div>
@@ -291,6 +295,7 @@ footer a:hover{color:var(--ink)}
         <button class="demo-toggle" id="demoToggle" type="button">إيقاف العرض</button>
       </figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -454,8 +459,6 @@ footer a:hover{color:var(--ink)}
 
 <section class="band final" id="download">
   <div class="wrap">
-   <div class="final-grid">
-   <div>
     <h2>مستعد لتوديع النصوص غير المفهومة؟</h2>
     <p class="muted prose">مجاني للجميع، بلا ترخيص وبلا بطاقة ائتمان. لـ Windows وMac، بلا اتصال بالإنترنت.</p>
     <div class="ctas">
@@ -463,12 +466,6 @@ footer a:hover{color:var(--ink)}
       <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>تنزيل لـ Mac</a>
     </div>
     <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">لديك جهاز Mac قديم بمعالج Intel؟ تنزيل نسخة Intel</a></p>
-   </div>
-   <figure class="noa">
-    <img src="../noa.jpg" width="1100" height="684" alt="نوعا، مقدّمة KeyClarify، تبتسم أمام حاسوب محمول" loading="lazy" decoding="async">
-    <figcaption>نوعا، وجه KeyClarify</figcaption>
-   </figure>
-   </div>
 
     <div class="share" id="share">
       <h3>تعرف شخصًا يكتب دائمًا باللغة الخطأ؟</h3>
