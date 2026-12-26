@@ -7,7 +7,13 @@
 <meta name="description" content="KeyClarify משמיע צליל כבר בתו הראשון ומגלה באיזו שפה אתה מקליד, ומתקן גיבריש בלחיצה כפולה על Shift. ל-Windows ול-Mac, בחינם לכולם.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png">
-<!-- תצוגה מקדימה כשמשתפים את הקישור בוואטסאפ / פייסבוק / לינקדאין -->
+<link rel="alternate" hreflang="he" href="https://guyroeicom-tech.github.io/keyclarify/">
+<link rel="alternate" hreflang="en" href="https://guyroeicom-tech.github.io/keyclarify/en/">
+<link rel="alternate" hreflang="ar" href="https://guyroeicom-tech.github.io/keyclarify/ar/">
+<link rel="alternate" hreflang="ru" href="https://guyroeicom-tech.github.io/keyclarify/ru/">
+<link rel="alternate" hreflang="es" href="https://guyroeicom-tech.github.io/keyclarify/es/">
+<link rel="alternate" hreflang="x-default" href="https://guyroeicom-tech.github.io/keyclarify/">
+<!-- link preview for WhatsApp / Facebook / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://guyroeicom-tech.github.io/keyclarify/">
 <meta property="og:title" content="KeyClarify – הקלדת בשפה הלא נכונה? זה נגמר.">
@@ -42,8 +48,8 @@ b{font-weight:700}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .prose{max-width:62ch}
 .muted{color:var(--muted)}
-.skip{position:absolute;right:-9999px}
-.skip:focus{right:16px;top:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:16px;top:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
 svg{flex-shrink:0}
 
 /* header */
@@ -52,9 +58,23 @@ svg{flex-shrink:0}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.15rem}
 .brand-cap{display:grid;place-items:center;width:32px;height:32px;background:#fff;border:1px solid var(--cap-edge);border-radius:7px;box-shadow:0 3px 0 var(--cap-edge);font-size:.95rem;line-height:1}
 .nav{display:none;gap:28px;font-size:.95rem}
-.nav a{color:var(--muted);text-decoration:none}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top .btn-sm,.langs summary{white-space:nowrap}
 .nav a:hover{color:var(--ink);text-decoration:underline}
-@media (min-width:860px){.nav{display:flex}}
+@media (min-width:860px){.nav{display:flex;gap:clamp(14px,1.8vw,28px)}}
+
+/* language menu */
+.langs{position:relative;margin-inline-start:auto}
+.langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;font-size:.95rem;color:var(--muted)}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary:hover{color:var(--ink);background:var(--deck)}
+.langs summary svg{width:18px;height:18px;fill:currentColor}
+.langs ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,23,28,.12);min-width:150px;z-index:60}
+.langs a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+.langs a:hover{background:var(--deck)}
+.langs a[aria-current]{font-weight:700;color:var(--en)}
+.top .wrap{gap:12px}
+@media (max-width:520px){.langs .ln{display:none}.top .wrap{gap:8px}.top .btn-sm{padding:8px 12px}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);transition:background-color .15s,color .15s}
@@ -192,6 +212,11 @@ section.community{background:var(--he-soft);border-top:0}
 /* final cta + share */
 .final{text-align:start}
 .final .ctas{margin-top:32px}
+.final-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.final-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.noa{margin:0}
+.noa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.noa figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
 .share{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
 .share h3{margin-bottom:6px}
 .share-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -206,6 +231,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--ink)}
 </style>
+<script>
+(function(){ try {
+  if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;  // search engines index every language
+  var pages = {en:'en/', ar:'ar/', ru:'ru/', es:'es/'};
+  var l = localStorage.getItem('kc-lang');                 // a language the visitor picked before
+  if (!l) l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+  if (l === 'he' || l === 'iw') return;
+  location.replace((pages[l] || 'en/') + location.hash);
+} catch (e) {} })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
@@ -220,6 +255,7 @@ footer a:hover{color:var(--ink)}
       <a href="#install">התקנה</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav>
+    <details class="langs"><summary aria-label="שפה"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a13.9 13.9 0 0 1 1.9 4h-3.8A13.9 13.9 0 0 1 12 4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6A15.7 15.7 0 0 0 8 8Zm4 12a13.9 13.9 0 0 1-1.9-4h3.8A13.9 13.9 0 0 1 12 20Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6a15.7 15.7 0 0 0 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4h-3.3Z"/></svg><span class="ln">עברית</span></summary><ul><li><a href="./" hreflang="he" lang="he" aria-current="page">עברית</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li></ul></details>
     <a class="btn btn-solid btn-sm" href="#download">הורדה חינם</a>
   </div>
 </header>
@@ -241,7 +277,7 @@ footer a:hover{color:var(--ink)}
           הורדה ל-Mac
         </a>
       </div>
-      <p class="fine">גרסת בטא 1.5.2, ל-Windows 10/11 ול-macOS 12 ומעלה. כ-15&nbsp;MB, לא מתחבר לאינטרנט. בחינם לכולם.</p>
+      <p class="fine">גרסת בטא 1.6.0, ל-Windows 10/11 ול-macOS 12 ומעלה. כ-15&nbsp;MB, לא מתחבר לאינטרנט. בחינם לכולם.</p>
       <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">יש לך Mac ישן עם מעבד Intel? הורדה לגרסת Intel</a></p>
       <a class="free-link" href="#community"><b>KeyClarify בחינם לכולם. לתמיד.</b> בלי תקופת ניסיון, בלי רישיון ובלי הרשמה. גם לא צריך להצהיר על כלום. <u>למה זה בחינם</u></a>
     </div>
@@ -428,6 +464,8 @@ footer a:hover{color:var(--ink)}
 
 <section class="band final" id="download">
   <div class="wrap">
+   <div class="final-grid">
+   <div>
     <h2>מוכנים להיפרד מגיבריש?</h2>
     <p class="muted prose">בחינם לכולם, בלי רישיון ובלי כרטיס אשראי. ל-Windows ול-Mac, בלי חיבור לאינטרנט.</p>
     <div class="ctas">
@@ -435,6 +473,12 @@ footer a:hover{color:var(--ink)}
       <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>הורדה ל-Mac</a>
     </div>
     <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">יש לך Mac ישן עם מעבד Intel? הורדה לגרסת Intel</a></p>
+   </div>
+   <figure class="noa">
+    <img src="noa.jpg" width="1100" height="684" alt="נועה, הפרזנטורית של KeyClarify, מחייכת ליד מחשב נייד" loading="lazy" decoding="async">
+    <figcaption>נועה, הפרזנטורית של KeyClarify</figcaption>
+   </figure>
+   </div>
 
     <div class="share" id="share">
       <h3>מכיר מישהו שכותב akuo במקום שלום?</h3>
@@ -467,7 +511,12 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
-// כפתורי שיתוף
+// remember the language the visitor picked
+document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('kc-lang', a.hreflang); } catch (e) {}
+}));
+
+// share buttons
 (function(){
   const url = 'https://guyroeicom-tech.github.io/keyclarify/';
   const text = 'KeyClarify – נגמר ה-akuo במקום שלום 🙌 צליל כשמחליפים שפה, ו-Shift פעמיים מתקן גיבריש. Windows + Mac, בחינם:';
@@ -495,7 +544,7 @@ footer a:hover{color:var(--ink)}
   };
 })();
 
-// הדגמה: A K U O -> Shift Shift -> ש ל ו ם (אותם מקשים)
+// demo: the same keys typed in the wrong layout, then Shift Shift fixes them
 (function(){
   const out = document.getElementById('out'), field = document.getElementById('field'),
         said = document.getElementById('said'), shift = document.getElementById('shift'),

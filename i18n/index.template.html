@@ -1,0 +1,560 @@
+﻿<!DOCTYPE html>
+<html {{html_attrs}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{title}}</title>
+<meta name="description" content="{{meta_desc}}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{root}}icon.png">
+{{alternates}}
+<!-- link preview for WhatsApp / Facebook / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{page_url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{og_desc}}">
+<meta property="og:image" content="https://guyroeicom-tech.github.io/keyclarify/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{og_locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={{font_family_url}}:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --deck:#e8ebf0; --cap-edge:#c3c9d3; --line:#dde1e8;
+  --ink:#14171c; --muted:#545b68;
+  --en:#1f5bd6; --en-soft:#e7eefc;
+  --he:#0f7f47; --he-soft:#e2f3e9;
+  --k:clamp(62px,17vw,92px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem;touch-action:manipulation;color-scheme:light;-webkit-text-size-adjust:100%}
+@media (pointer:fine){html{overscroll-behavior:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 "{{font_css}}",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p,ul,ol{margin:0}
+p{text-wrap:pretty}
+a{color:var(--en);text-underline-offset:3px}
+b{font-weight:700}
+:focus-visible{outline:3px solid var(--en);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.prose{max-width:62ch}
+.muted{color:var(--muted)}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:16px;top:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+svg{flex-shrink:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.15rem}
+.brand-cap{display:grid;place-items:center;width:32px;height:32px;background:#fff;border:1px solid var(--cap-edge);border-radius:7px;box-shadow:0 3px 0 var(--cap-edge);font-size:.95rem;line-height:1}
+.nav{display:none;gap:28px;font-size:.95rem}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top .btn-sm,.langs summary{white-space:nowrap}
+.nav a:hover{color:var(--ink);text-decoration:underline}
+@media (min-width:860px){.nav{display:flex;gap:clamp(14px,1.8vw,28px)}}
+
+/* language menu */
+.langs{position:relative;margin-inline-start:auto}
+.langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;font-size:.95rem;color:var(--muted)}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary:hover{color:var(--ink);background:var(--deck)}
+.langs summary svg{width:18px;height:18px;fill:currentColor}
+.langs ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,23,28,.12);min-width:150px;z-index:60}
+.langs a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+.langs a:hover{background:var(--deck)}
+.langs a[aria-current]{font-weight:700;color:var(--en)}
+.top .wrap{gap:12px}
+@media (max-width:520px){.langs .ln{display:none}.top .wrap{gap:8px}.top .btn-sm{padding:8px 12px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);transition:background-color .15s,color .15s}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:#2c323c;border-color:#2c323c}
+.btn-line{background:#fff;color:var(--ink)}
+.btn-line:hover{background:var(--deck)}
+.btn-sm{padding:8px 16px;font-size:.9rem}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* hero */
+.hero{padding:64px 0 88px}
+.hero-grid{display:grid;gap:56px;align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:64px}.hero{padding:88px 0 112px}}
+h1{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.01em;margin-bottom:24px}
+.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin-bottom:32px}
+kbd{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--cap-edge);border-radius:6px;box-shadow:0 2px 0 var(--cap-edge);padding:0 7px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+@media (max-width:520px){.ctas .btn{flex:1 1 100%}}
+.fine{font-size:.9rem;color:var(--muted)}
+.fine + .fine{margin-top:4px}
+.free-link{display:block;max-width:34em;margin-top:28px;padding:14px 18px;background:var(--he-soft);border-inline-start:4px solid var(--he);border-radius:8px;color:#1d3a2a;text-decoration:none;transition:background-color .15s}
+.free-link b{color:var(--he)}
+.free-link u{text-underline-offset:3px}
+.free-link:hover{background:#d3ecdd}
+
+/* demo */
+.demo{margin:0}
+.screen{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 18px;margin-bottom:16px}
+.said{display:flex;align-items:center;gap:8px;min-height:1.6em;font-size:.9rem;font-weight:500;color:var(--muted);transition:color .2s}
+.said svg{width:18px;height:18px;fill:currentColor}
+.said.en{color:var(--en)}
+.said.he{color:var(--he)}
+.field{display:flex;align-items:center;min-height:1.5em;margin-top:6px;font-size:clamp(2rem,6vw,2.6rem);font-weight:700;border-bottom:2px solid var(--line)}
+.field[dir=ltr]{justify-content:flex-start}
+.caret{display:inline-block;width:3px;height:.95em;margin-inline-start:2px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.keys{background:var(--deck);border-radius:18px;padding:20px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.row{display:flex;gap:10px}
+.key{position:relative;width:var(--k);height:var(--k);background:#fff;border:1px solid var(--cap-edge);border-radius:12px;box-shadow:0 5px 0 var(--cap-edge);transition:transform .08s,box-shadow .08s,background-color .2s}
+.key .en{position:absolute;left:11px;top:6px;font-size:calc(var(--k)*.27);font-weight:500;color:var(--ink);transition:color .2s}
+.key .he{position:absolute;right:11px;bottom:6px;font-size:calc(var(--k)*.31);font-weight:700;color:var(--muted);transition:color .2s}
+.key.shift{width:calc(var(--k)*2.6);height:calc(var(--k)*.72)}
+.key.shift .en{font-size:1rem;top:auto;bottom:8px;left:14px}
+.key.down{transform:translateY(4px);box-shadow:0 1px 0 var(--cap-edge)}
+.key.en-on{background:var(--en-soft)}
+.key.en-on .en{color:var(--en)}
+.key.he-on{background:var(--he-soft)}
+.key.he-on .he{color:var(--he)}
+.key.he-on .en{color:#9aa1ad}
+.demo figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.demo-toggle{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}.key,.said{transition:none}}
+
+/* sections */
+section.band{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:700;margin-bottom:16px}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.section-intro{color:var(--muted);font-size:1.1rem;margin-bottom:48px}
+
+/* how it works */
+.how-item{display:grid;gap:28px;padding:40px 0;border-top:1px solid var(--line)}
+.how-item:first-of-type{border-top:0;padding-top:8px}
+@media (min-width:860px){.how-item{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.how-item p + p{margin-top:12px}
+.tile{background:var(--deck);border-radius:16px;padding:24px}
+.voices{display:flex;flex-direction:column;gap:12px}
+.voice{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:10px;padding:14px 18px}
+.voice b{font-size:1.15rem}
+.voice.en b{color:var(--en)}
+.voice.he b{color:var(--he)}
+.voice span{font-size:.9rem;color:var(--muted)}
+.compare{display:flex;flex-direction:column;gap:18px}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;margin-bottom:6px}
+.bar-label b{white-space:nowrap}
+h1 span{display:block}
+.bar{height:10px;background:#fff;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+.apps{color:var(--muted);font-size:.95rem;margin-top:16px}
+
+/* accessibility */
+.audiences{display:grid;gap:32px;margin-bottom:56px}
+@media (min-width:860px){.audiences{grid-template-columns:repeat(3,1fr);gap:40px}}
+.audiences p{color:var(--muted)}
+.audiences + .to-policy{margin-top:-16px}
+
+/* community policy */
+section.community{background:var(--he-soft);border-top:0}
+.community h2{max-width:20ch}
+.community .section-intro{color:#2d3a33;margin-bottom:0}
+.trust{margin-top:24px;font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:500;color:#1d3a2a}
+.trust b{color:var(--he)}
+.community-grid{display:grid;gap:48px;margin-top:40px}
+@media (min-width:960px){.community-grid{grid-template-columns:1.4fr 1fr;gap:72px}}
+.clauses{margin:0;border-top:1px solid #b9dcc7}
+.clauses div{display:grid;gap:4px 32px;padding:20px 0;border-bottom:1px solid #b9dcc7}
+@media (min-width:640px){.clauses div{grid-template-columns:170px 1fr}}
+.clauses dt{font-weight:700;color:var(--he)}
+.clauses dd{margin:0;color:#2d3a33}
+.claim h3{margin-bottom:20px}
+.claim small{display:block;margin-top:20px;font-size:.9rem;color:#41564a}
+.pass-on{margin-top:40px;padding-top:24px;border-top:1px solid #b9dcc7;color:#2d3a33}
+.steps{list-style:none;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--cap-edge);box-shadow:0 3px 0 var(--cap-edge);font-weight:700}
+.claim .steps li::before{border-color:#a9d4bb;box-shadow:0 3px 0 #a9d4bb;color:var(--he)}
+
+/* install */
+.install{display:grid;gap:48px}
+@media (min-width:860px){.install{grid-template-columns:1fr 1fr;gap:64px}}
+.install h3{display:flex;align-items:center;gap:10px;font-size:1.4rem;margin-bottom:24px}
+.install h3 svg{width:22px;height:22px;fill:currentColor}
+.install .steps li{grid-template-columns:36px 1fr}
+.install .steps b{display:block}
+.install .steps p{color:var(--muted);font-size:.98rem}
+
+/* privacy */
+.facts{list-style:none;padding:0;display:grid;gap:12px 32px;margin-top:28px}
+@media (min-width:640px){.facts{grid-template-columns:1fr 1fr}}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--he);transform:translateY(-2px)}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:1.1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.6rem;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--en)}
+.faq details p{color:var(--muted);padding-bottom:24px;max-width:66ch}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* final cta + share */
+.final{text-align:start}
+.final .ctas{margin-top:32px}
+.final-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.final-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.noa{margin:0}
+.noa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.noa figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.share{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.share h3{margin-bottom:6px}
+.share-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.share-buttons a,.share-buttons button{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s}
+.share-buttons a:hover,.share-buttons button:hover{border-color:var(--ink)}
+.share-buttons [hidden]{display:none}
+
+/* footer */
+footer{background:var(--deck);margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:28px;padding-bottom:28px;font-size:.9rem;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+</style>
+{{detect_script}}</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-cap" aria-hidden="true">K</span>KeyClarify</a>
+    <nav class="nav" aria-label="{{nav_label}}">
+      <a href="#community">{{nav_free}}</a>
+      <a href="#features">{{nav_how}}</a>
+      <a href="#accessibility">{{nav_access}}</a>
+      <a href="#install">{{nav_install}}</a>
+      <a href="#faq">{{nav_faq}}</a>
+    </nav>
+    {{lang_switch}}
+    <a class="btn btn-solid btn-sm" href="#download">{{btn_free_download}}</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline:none">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_beta.zip">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>
+          {{dl_win}}
+        </a>
+        <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.940 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.230C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>
+          {{dl_mac}}
+        </a>
+      </div>
+      <p class="fine">{{hero_fine}}</p>
+      <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">{{dl_intel}}</a></p>
+      <a class="free-link" href="#community">{{free_link}}</a>
+    </div>
+
+    <figure class="demo">
+      <div class="screen" aria-hidden="true">
+        <div class="said" id="said">&nbsp;</div>
+        <div class="field" id="field" dir="ltr"><span id="out"></span><span class="caret"></span></div>
+      </div>
+      <div class="keys" aria-hidden="true">
+{{demo_keys}}
+        <div class="row"><span class="key shift" id="shift"><b class="en">Shift</b></span></div>
+      </div>
+      <figcaption>
+        <span>{{demo_caption}}</span>
+        <button class="demo-toggle" id="demoToggle" type="button">{{demo_stop}}</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band community" id="community">
+  <div class="wrap">
+    <h2>{{c_h2}}</h2>
+    <p class="section-intro prose">{{c_intro}}</p>
+    <p class="trust">{{c_trust}}</p>
+    <div class="community-grid">
+      <dl class="clauses">
+        <div><dt>{{c_who_t}}</dt><dd>{{c_who}}</dd></div>
+        <div><dt>{{c_cost_t}}</dt><dd>{{c_cost}}</dd></div>
+        <div><dt>{{c_know_t}}</dt><dd>{{c_know}}</dd></div>
+        <div><dt>{{c_old_t}}</dt><dd>{{c_old}}</dd></div>
+      </dl>
+      <div class="claim" id="free-accessibility">
+        <h3>{{c_start_t}}</h3>
+        <ol class="steps">
+          <li><span>{{c_step1}}</span></li>
+          <li><span>{{c_step2}}</span></li>
+          <li><span>{{c_step3}}</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="pass-on prose">{{c_pass}}</p>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>{{f_h2}}</h2>
+    <p class="section-intro prose">{{f_intro}}</p>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3>{{f1_h3}}</h3>
+        <p class="muted">{{f1_p1}}</p>
+        <p class="muted">{{f1_p2}}</p>
+      </div>
+      <div class="tile voices" aria-label="{{f1_tile}}">
+        <div class="voice en"><b>English</b><span>{{f1_en}}</span></div>
+        <div class="voice he"><b>{{f1_he_name}}</b><span>{{f1_he}}</span></div>
+      </div>
+    </div>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3>{{f2_h3}}</h3>
+        <p class="muted">{{f2_p1}}</p>
+        <p class="muted">{{f2_p2}}</p>
+      </div>
+      <div class="tile compare" aria-label="{{f2_tile}}">
+        <div>
+          <div class="bar-label"><span>{{f2_manual}}</span><b>{{f2_10}}</b></div>
+          <div class="bar"><i style="width:100%;background:#9aa1ad"></i></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>{{f2_kc}}</span><b style="color:var(--he)">{{f2_2}}</b></div>
+          <div class="bar"><i style="width:20%;background:var(--he)"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3>{{f3_h3}}</h3>
+        <p class="muted">{{f3_p}}</p>
+        <p class="apps">{{f3_apps}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="accessibility">
+  <div class="wrap">
+    <h2>{{a_h2}}</h2>
+    <p class="section-intro prose">{{a_intro}}</p>
+    <div class="audiences">
+      <div>
+        <h3>{{a_deaf_t}}</h3>
+        <p>{{a_deaf}}</p>
+      </div>
+      <div>
+        <h3>{{a_blind_t}}</h3>
+        <p>{{a_blind}}</p>
+      </div>
+      <div>
+        <h3>{{a_motor_t}}</h3>
+        <p>{{a_motor}}</p>
+      </div>
+    </div>
+
+    <p class="to-policy"><a href="#community">{{a_policy}}</a></p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>{{i_h2}}</h2>
+    <p class="section-intro prose">{{i_intro}}</p>
+    <div class="install">
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>Windows</h3>
+        <ol class="steps">
+          <li><div><b>{{iw1_t}}</b><p>{{iw1}}</p></div></li>
+          <li><div><b>{{iw2_t}}</b><p>{{iw2}}</p></div></li>
+          <li><div><b>{{iw3_t}}</b><p>{{iw3}}</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>Mac</h3>
+        <ol class="steps">
+          <li><div><b>{{im1_t}}</b><p>{{im1}}</p></div></li>
+          <li><div><b>{{im2_t}}</b><p>{{im2}}</p></div></li>
+          <li><div><b>{{im3_t}}</b><p>{{im3}}</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div class="prose">
+      <h2>{{p_h2}}</h2>
+      <p class="muted">{{p_text}}</p>
+    </div>
+    <ul class="facts">
+      <li>{{p_f1}}</li>
+      <li>{{p_f2}}</li>
+      <li>{{p_f3}}</li>
+      <li>{{p_f4}}</li>
+    </ul>
+    <p style="margin-top:28px"><a href="{{privacy_href}}">{{p_full}}</a></p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px">{{q_h2}}</h2>
+    <div class="faq">
+      <details><summary>{{q1}}</summary><p>{{q1a}}</p></details>
+      <details><summary>{{q2}}</summary><p>{{q2a}}</p></details>
+      <details><summary>{{q3}}</summary><p>{{q3a}}</p></details>
+      <details><summary>{{q4}}</summary><p>{{q4a}}</p></details>
+      <details><summary>{{q5}}</summary><p>{{q5a}}</p></details>
+      <details><summary>{{q6}}</summary><p>{{q6a}}</p></details>
+      <details><summary>{{q7}}</summary><p>{{q7a}}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="code-signing">
+  <div class="wrap prose">
+    <h2>{{cs_h2}}</h2>
+    <p class="muted">{{cs_p1}}</p>
+    <p class="muted">{{cs_roles}} <a href="https://github.com/guyroeicom-tech">guyroeicom-tech</a>.</p>
+    <p class="muted">{{cs_priv}}</p>
+  </div>
+</section>
+
+<section class="band final" id="download">
+  <div class="wrap">
+   <div class="final-grid">
+   <div>
+    <h2>{{d_h2}}</h2>
+    <p class="muted prose">{{d_p}}</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_beta.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>{{dl_win}}</a>
+      <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>{{dl_mac}}</a>
+    </div>
+    <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">{{dl_intel}}</a></p>
+   </div>
+   <figure class="noa">
+    <img src="{{root}}noa.jpg" width="1100" height="684" alt="{{noa_alt}}" loading="lazy" decoding="async">
+    <figcaption>{{noa_cap}}</figcaption>
+   </figure>
+   </div>
+
+    <div class="share" id="share">
+      <h3>{{s_h3}}</h3>
+      <p class="muted">{{s_p}}</p>
+      <div class="share-buttons">
+        <button id="nativeShare" type="button" hidden>{{s_native}}</button>
+        <a data-share="whatsapp" target="_blank" rel="noopener">{{s_wa}}</a>
+        <a data-share="facebook" target="_blank" rel="noopener">{{s_fb}}</a>
+        <a data-share="linkedin" target="_blank" rel="noopener">{{s_li}}</a>
+        <a data-share="telegram" target="_blank" rel="noopener">{{s_tg}}</a>
+        <button id="copyLink" type="button"><span aria-live="polite">{{s_copy}}</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--ink)">KeyClarify</b> · {{ft_tag}}</span>
+    <nav aria-label="{{ft_label}}">
+      <a href="#community">{{nav_free}}</a>
+      <a href="{{privacy_href}}">{{ft_priv}}</a>
+      <a href="#code-signing">Code signing policy</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify/releases">{{ft_rel}}</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify-app">{{ft_oss}}</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify/issues">{{ft_support}}</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// remember the language the visitor picked
+document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('kc-lang', a.hreflang); } catch (e) {}
+}));
+
+// share buttons
+(function(){
+  const url = '{{page_url}}';
+  const text = '{{share_text}}';
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  const links = {
+    whatsapp: 'https://wa.me/?text=' + t + '%20' + u,
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+    telegram: 'https://t.me/share/url?url=' + u + '&text=' + t
+  };
+  document.querySelectorAll('[data-share]').forEach(a => a.href = links[a.dataset.share]);
+  const native = document.getElementById('nativeShare');
+  if (navigator.share) {
+    native.hidden = false;
+    native.onclick = () => navigator.share({title: 'KeyClarify', text, url}).catch(() => {});
+  }
+  const copy = document.getElementById('copyLink');
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(url); } catch (e) {
+      const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select();
+      document.execCommand('copy'); i.remove();
+    }
+    copy.firstElementChild.textContent = '{{s_copied}}';
+    setTimeout(() => copy.firstElementChild.textContent = '{{s_copy}}', 2000);
+  };
+})();
+
+// demo: the same keys typed in the wrong layout, then Shift Shift fixes them
+(function(){
+  const out = document.getElementById('out'), field = document.getElementById('field'),
+        said = document.getElementById('said'), shift = document.getElementById('shift'),
+        keys = [...document.querySelectorAll('.key[data-i]')], toggle = document.getElementById('demoToggle');
+  const speaker = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  const say = (lang, word) => { said.className = 'said ' + lang; said.innerHTML = speaker + '{{demo_heard}}' + word; };
+  const showFixed = () => { field.dir = '{{demo_dir}}'; out.textContent = '{{demo_word}}'; keys.forEach(k => k.className = 'key he-on'); say('he', '{{demo_lang}}'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { showFixed(); toggle.remove(); return; }
+  let paused = false;
+  toggle.onclick = () => { paused = !paused; toggle.textContent = paused ? '{{demo_play}}' : '{{demo_stop}}'; };
+  const wait = async ms => { await new Promise(r => setTimeout(r, ms)); while (paused) await new Promise(r => setTimeout(r, 200)); };
+  const press = async k => { k.classList.add('down'); await wait(110); k.classList.remove('down'); };
+  (async function loop(){
+    for (;;) {
+      field.dir = 'ltr'; out.textContent = ''; said.className = 'said'; said.innerHTML = '&nbsp;';
+      keys.forEach(k => k.className = 'key');
+      await wait(800);
+      for (const [i, c] of [...'{{demo_typed}}'].entries()) {
+        await press(keys[i]); keys[i].classList.add('en-on'); out.textContent += c;
+        if (i === 0) say('en', 'English');
+        await wait(260);
+      }
+      await wait(1000);
+      await press(shift); await wait(90); await press(shift);
+      await wait(150);
+      showFixed();
+      await wait(3200);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

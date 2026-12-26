@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – KeyClarify</title>
+<link rel="icon" href="../icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--surface:#f5f8ff;--ink:#0f1e3d;--muted:#475569;--line:#dbe6fb;--brand:#1d4ed8;--brand-soft:#e3ecfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand)}
+header{padding:18px 0 8px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo span{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:700}
+h1{font-size:36px;margin:24px 0 4px;text-wrap:balance}
+h2{text-wrap:balance}
+main:focus{outline:none}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:8px;z-index:10;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;font-weight:700}
+.date{color:var(--muted);margin:0 0 28px}
+.tldr{background:var(--brand-soft);border-radius:14px;padding:18px 22px;font-size:19px;font-weight:700}
+h2{font-size:22px;margin:36px 0 8px}
+p,li{color:var(--muted)}
+b{color:var(--ink)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+code{direction:ltr;unicode-bidi:embed;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<header><a class="logo" href="./"><span aria-hidden="true">K</span>KeyClarify</a></header>
+<main id="main" tabindex="-1">
+<h1>Privacy Policy</h1>
+<p class="date">Last updated: December 26, 2026 · Version 1.4 (from software version 1.6.0)</p>
+<div class="tldr">KeyClarify does not collect, store or send what you type. The software never connects to the internet.</div>
+
+<h2>1. What the software does with your typing</h2>
+<p>To detect your typing language and fix text typed in the wrong layout, KeyClarify reads keystrokes as you type. These keystrokes:</p>
+<ul>
+<li><b>are kept in memory only</b>, and only those since your last pause in typing, so they can be fixed with a double Shift press;</li>
+<li><b>are erased automatically</b> after one minute without typing, or when you switch windows, click the mouse, press Enter or move the cursor;</li>
+<li><b>are never written to disk</b>, logged or sent anywhere.</li>
+</ul>
+
+<h2>2. Clipboard</h2>
+<p>Only when you select text and double-press Shift, KeyClarify copies the selected text to convert it, then immediately restores your previous clipboard content. If the clipboard holds an image or file, KeyClarify leaves it untouched. If Windows clipboard history (Win+V) is enabled, Windows may keep the copied text there. That is Windows behavior, not KeyClarify's.</p>
+
+<h2>3. What is stored on your computer</h2>
+<p>Everything stays on your computer only and is never sent anywhere.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>Your settings (voice or beep, gibberish fix, visual alert)</td><td><code>%APPDATA%\KeyClarify\settings.json</code></td><td>To remember your choices</td></tr>
+<tr><td>Short technical log (version, loaded settings, errors). <b>No keystrokes, no text</b></td><td><code>%APPDATA%\KeyClarify\keyclarify.log</code></td><td>Troubleshooting. Stays on your computer</td></tr>
+<tr><td>Spoken language-name recordings</td><td><code>%APPDATA%\KeyClarify\voices</code></td><td>Created on your computer with the built-in Windows voices</td></tr>
+</tbody></table></div>
+<p><b>On Mac</b> the same data is kept in <code>~/Library/Application Support/KeyClarify</code>. On Mac the software asks for the "Input Monitoring" permission (to detect your typing language) and "Accessibility" (to fix gibberish). You can turn them off at any time in System Settings → Privacy &amp; Security.</p>
+<p><b>If you installed an earlier version:</b> your settings move automatically to the new folder, and old data that is no longer used (the first-run date, a license key or the date of an accessibility-license declaration) is deleted from your computer. It always stayed on your computer only and was never sent to us. The accessibility-license declaration never stored any detail about a disability.</p>
+
+<h2>4. Free for everyone</h2>
+<p>KeyClarify is free for everyone: no trial, no license, no sign-up and no payment. So we ask you for no personal details at all: no name, no email and no payment details. The version you download has no lock, and it will keep working for free.</p>
+
+<h2>5. Internet and third parties</h2>
+<p>The software itself <b>sends no data</b> over the internet. It contains no ads, no tracking or analytics, and does not check for updates. If we ever add an online feature, we will update this policy first and ask for your consent.</p>
+<p><b>This website</b> (not the software) is hosted on GitHub Pages and loads fonts from Google Fonts. Like any website, their servers see your browser's IP address when you visit. We have no access to that data. The site has no cookies, analytics or trackers. If you pick a language in the site's language menu, your browser remembers that choice locally (localStorage); it is never sent anywhere.</p>
+
+<h2>6. Deleting your data</h2>
+<p>Exit KeyClarify (icon menu → Exit). On Windows delete the <code>%APPDATA%\KeyClarify</code> folder. On Mac delete the <code>~/Library/Application Support/KeyClarify</code> folder.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, we will publish the new version here and update the date.</p>
+
+<h2>8. Contact</h2>
+<p>Privacy questions: <a href="https://github.com/guyroeicom-tech/keyclarify/issues">open an issue on the project's GitHub page</a></p>
+</main>
+</div>
+</body>
+</html>

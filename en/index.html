@@ -1,0 +1,570 @@
+﻿<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyClarify – Typed in the wrong language? Fixed.</title>
+<meta name="description" content="KeyClarify tells you which keyboard language is active from the very first character, and fixes text typed in the wrong layout with a double Shift. For Windows and Mac, free for everyone.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="alternate" hreflang="he" href="https://guyroeicom-tech.github.io/keyclarify/">
+<link rel="alternate" hreflang="en" href="https://guyroeicom-tech.github.io/keyclarify/en/">
+<link rel="alternate" hreflang="ar" href="https://guyroeicom-tech.github.io/keyclarify/ar/">
+<link rel="alternate" hreflang="ru" href="https://guyroeicom-tech.github.io/keyclarify/ru/">
+<link rel="alternate" hreflang="es" href="https://guyroeicom-tech.github.io/keyclarify/es/">
+<link rel="alternate" hreflang="x-default" href="https://guyroeicom-tech.github.io/keyclarify/">
+<!-- link preview for WhatsApp / Facebook / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guyroeicom-tech.github.io/keyclarify/en/">
+<meta property="og:title" content="KeyClarify – Typed in the wrong language? Fixed.">
+<meta property="og:description" content="A sound when the keyboard language changes, and a double Shift that fixes text typed in the wrong layout. Windows and Mac, free for everyone.">
+<meta property="og:image" content="https://guyroeicom-tech.github.io/keyclarify/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --deck:#e8ebf0; --cap-edge:#c3c9d3; --line:#dde1e8;
+  --ink:#14171c; --muted:#545b68;
+  --en:#1f5bd6; --en-soft:#e7eefc;
+  --he:#0f7f47; --he-soft:#e2f3e9;
+  --k:clamp(62px,17vw,92px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem;touch-action:manipulation;color-scheme:light;-webkit-text-size-adjust:100%}
+@media (pointer:fine){html{overscroll-behavior:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 "IBM Plex Sans","IBM Plex Sans Hebrew",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p,ul,ol{margin:0}
+p{text-wrap:pretty}
+a{color:var(--en);text-underline-offset:3px}
+b{font-weight:700}
+:focus-visible{outline:3px solid var(--en);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.prose{max-width:62ch}
+.muted{color:var(--muted)}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:16px;top:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+svg{flex-shrink:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.15rem}
+.brand-cap{display:grid;place-items:center;width:32px;height:32px;background:#fff;border:1px solid var(--cap-edge);border-radius:7px;box-shadow:0 3px 0 var(--cap-edge);font-size:.95rem;line-height:1}
+.nav{display:none;gap:28px;font-size:.95rem}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top .btn-sm,.langs summary{white-space:nowrap}
+.nav a:hover{color:var(--ink);text-decoration:underline}
+@media (min-width:860px){.nav{display:flex;gap:clamp(14px,1.8vw,28px)}}
+
+/* language menu */
+.langs{position:relative;margin-inline-start:auto}
+.langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;font-size:.95rem;color:var(--muted)}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary:hover{color:var(--ink);background:var(--deck)}
+.langs summary svg{width:18px;height:18px;fill:currentColor}
+.langs ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,23,28,.12);min-width:150px;z-index:60}
+.langs a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+.langs a:hover{background:var(--deck)}
+.langs a[aria-current]{font-weight:700;color:var(--en)}
+.top .wrap{gap:12px}
+@media (max-width:520px){.langs .ln{display:none}.top .wrap{gap:8px}.top .btn-sm{padding:8px 12px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);transition:background-color .15s,color .15s}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:#2c323c;border-color:#2c323c}
+.btn-line{background:#fff;color:var(--ink)}
+.btn-line:hover{background:var(--deck)}
+.btn-sm{padding:8px 16px;font-size:.9rem}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* hero */
+.hero{padding:64px 0 88px}
+.hero-grid{display:grid;gap:56px;align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:64px}.hero{padding:88px 0 112px}}
+h1{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.01em;margin-bottom:24px}
+.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin-bottom:32px}
+kbd{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--cap-edge);border-radius:6px;box-shadow:0 2px 0 var(--cap-edge);padding:0 7px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+@media (max-width:520px){.ctas .btn{flex:1 1 100%}}
+.fine{font-size:.9rem;color:var(--muted)}
+.fine + .fine{margin-top:4px}
+.free-link{display:block;max-width:34em;margin-top:28px;padding:14px 18px;background:var(--he-soft);border-inline-start:4px solid var(--he);border-radius:8px;color:#1d3a2a;text-decoration:none;transition:background-color .15s}
+.free-link b{color:var(--he)}
+.free-link u{text-underline-offset:3px}
+.free-link:hover{background:#d3ecdd}
+
+/* demo */
+.demo{margin:0}
+.screen{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 18px;margin-bottom:16px}
+.said{display:flex;align-items:center;gap:8px;min-height:1.6em;font-size:.9rem;font-weight:500;color:var(--muted);transition:color .2s}
+.said svg{width:18px;height:18px;fill:currentColor}
+.said.en{color:var(--en)}
+.said.he{color:var(--he)}
+.field{display:flex;align-items:center;min-height:1.5em;margin-top:6px;font-size:clamp(2rem,6vw,2.6rem);font-weight:700;border-bottom:2px solid var(--line)}
+.field[dir=ltr]{justify-content:flex-start}
+.caret{display:inline-block;width:3px;height:.95em;margin-inline-start:2px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.keys{background:var(--deck);border-radius:18px;padding:20px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.row{display:flex;gap:10px}
+.key{position:relative;width:var(--k);height:var(--k);background:#fff;border:1px solid var(--cap-edge);border-radius:12px;box-shadow:0 5px 0 var(--cap-edge);transition:transform .08s,box-shadow .08s,background-color .2s}
+.key .en{position:absolute;left:11px;top:6px;font-size:calc(var(--k)*.27);font-weight:500;color:var(--ink);transition:color .2s}
+.key .he{position:absolute;right:11px;bottom:6px;font-size:calc(var(--k)*.31);font-weight:700;color:var(--muted);transition:color .2s}
+.key.shift{width:calc(var(--k)*2.6);height:calc(var(--k)*.72)}
+.key.shift .en{font-size:1rem;top:auto;bottom:8px;left:14px}
+.key.down{transform:translateY(4px);box-shadow:0 1px 0 var(--cap-edge)}
+.key.en-on{background:var(--en-soft)}
+.key.en-on .en{color:var(--en)}
+.key.he-on{background:var(--he-soft)}
+.key.he-on .he{color:var(--he)}
+.key.he-on .en{color:#9aa1ad}
+.demo figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.demo-toggle{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}.key,.said{transition:none}}
+
+/* sections */
+section.band{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:700;margin-bottom:16px}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.section-intro{color:var(--muted);font-size:1.1rem;margin-bottom:48px}
+
+/* how it works */
+.how-item{display:grid;gap:28px;padding:40px 0;border-top:1px solid var(--line)}
+.how-item:first-of-type{border-top:0;padding-top:8px}
+@media (min-width:860px){.how-item{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.how-item p + p{margin-top:12px}
+.tile{background:var(--deck);border-radius:16px;padding:24px}
+.voices{display:flex;flex-direction:column;gap:12px}
+.voice{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:10px;padding:14px 18px}
+.voice b{font-size:1.15rem}
+.voice.en b{color:var(--en)}
+.voice.he b{color:var(--he)}
+.voice span{font-size:.9rem;color:var(--muted)}
+.compare{display:flex;flex-direction:column;gap:18px}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;margin-bottom:6px}
+.bar-label b{white-space:nowrap}
+h1 span{display:block}
+.bar{height:10px;background:#fff;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+.apps{color:var(--muted);font-size:.95rem;margin-top:16px}
+
+/* accessibility */
+.audiences{display:grid;gap:32px;margin-bottom:56px}
+@media (min-width:860px){.audiences{grid-template-columns:repeat(3,1fr);gap:40px}}
+.audiences p{color:var(--muted)}
+.audiences + .to-policy{margin-top:-16px}
+
+/* community policy */
+section.community{background:var(--he-soft);border-top:0}
+.community h2{max-width:20ch}
+.community .section-intro{color:#2d3a33;margin-bottom:0}
+.trust{margin-top:24px;font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:500;color:#1d3a2a}
+.trust b{color:var(--he)}
+.community-grid{display:grid;gap:48px;margin-top:40px}
+@media (min-width:960px){.community-grid{grid-template-columns:1.4fr 1fr;gap:72px}}
+.clauses{margin:0;border-top:1px solid #b9dcc7}
+.clauses div{display:grid;gap:4px 32px;padding:20px 0;border-bottom:1px solid #b9dcc7}
+@media (min-width:640px){.clauses div{grid-template-columns:170px 1fr}}
+.clauses dt{font-weight:700;color:var(--he)}
+.clauses dd{margin:0;color:#2d3a33}
+.claim h3{margin-bottom:20px}
+.claim small{display:block;margin-top:20px;font-size:.9rem;color:#41564a}
+.pass-on{margin-top:40px;padding-top:24px;border-top:1px solid #b9dcc7;color:#2d3a33}
+.steps{list-style:none;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--cap-edge);box-shadow:0 3px 0 var(--cap-edge);font-weight:700}
+.claim .steps li::before{border-color:#a9d4bb;box-shadow:0 3px 0 #a9d4bb;color:var(--he)}
+
+/* install */
+.install{display:grid;gap:48px}
+@media (min-width:860px){.install{grid-template-columns:1fr 1fr;gap:64px}}
+.install h3{display:flex;align-items:center;gap:10px;font-size:1.4rem;margin-bottom:24px}
+.install h3 svg{width:22px;height:22px;fill:currentColor}
+.install .steps li{grid-template-columns:36px 1fr}
+.install .steps b{display:block}
+.install .steps p{color:var(--muted);font-size:.98rem}
+
+/* privacy */
+.facts{list-style:none;padding:0;display:grid;gap:12px 32px;margin-top:28px}
+@media (min-width:640px){.facts{grid-template-columns:1fr 1fr}}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--he);transform:translateY(-2px)}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:1.1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.6rem;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--en)}
+.faq details p{color:var(--muted);padding-bottom:24px;max-width:66ch}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* final cta + share */
+.final{text-align:start}
+.final .ctas{margin-top:32px}
+.final-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.final-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.noa{margin:0}
+.noa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.noa figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.share{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.share h3{margin-bottom:6px}
+.share-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.share-buttons a,.share-buttons button{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s}
+.share-buttons a:hover,.share-buttons button:hover{border-color:var(--ink)}
+.share-buttons [hidden]{display:none}
+
+/* footer */
+footer{background:var(--deck);margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:28px;padding-bottom:28px;font-size:.9rem;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-cap" aria-hidden="true">K</span>KeyClarify</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#community">Free for everyone</a>
+      <a href="#features">How it works</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <details class="langs"><summary aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a13.9 13.9 0 0 1 1.9 4h-3.8A13.9 13.9 0 0 1 12 4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6A15.7 15.7 0 0 0 8 8Zm4 12a13.9 13.9 0 0 1-1.9-4h3.8A13.9 13.9 0 0 1 12 20Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6a15.7 15.7 0 0 0 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4h-3.3Z"/></svg><span class="ln">English</span></summary><ul><li><a href="../" hreflang="he" lang="he">עברית</a></li><li><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li></ul></details>
+    <a class="btn btn-solid btn-sm" href="#download">Free download</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline:none">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>Typed in the wrong language?</span> <span>Fixed.</span></h1>
+      <p class="lead">KeyClarify tells you which keyboard language is active from the very first character, with a voice or a beep. And if gibberish still slips through, a double press on <kbd>Shift</kbd> retypes it and switches the keyboard to the right language. No cloud, no data collection.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_beta.zip">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.940 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.230C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>
+          Download for Mac
+        </a>
+      </div>
+      <p class="fine">Beta 1.6.0, for Windows 10/11 and macOS 12 or later. About 15&nbsp;MB, never connects to the internet. Free for everyone.</p>
+      <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">Older Mac with an Intel processor? Download the Intel version</a></p>
+      <a class="free-link" href="#community"><b>KeyClarify is free for everyone. Forever.</b> No trial, no license, no sign-up. Nothing to declare. <u>Why it is free</u></a>
+    </div>
+
+    <figure class="demo">
+      <div class="screen" aria-hidden="true">
+        <div class="said" id="said">&nbsp;</div>
+        <div class="field" id="field" dir="ltr"><span id="out"></span><span class="caret"></span></div>
+      </div>
+      <div class="keys" aria-hidden="true">
+        <div class="row">
+          <span class="key" data-i="0"><b class="en">A</b><b class="he">ש</b></span>
+          <span class="key" data-i="1"><b class="en">K</b><b class="he">ל</b></span>
+          <span class="key" data-i="2"><b class="en">U</b><b class="he">ו</b></span>
+          <span class="key" data-i="3"><b class="en">O</b><b class="he">ם</b></span>
+        </div>
+        <div class="row"><span class="key shift" id="shift"><b class="en">Shift</b></span></div>
+      </div>
+      <figcaption>
+        <span>"akuo" and the Hebrew word "שלום" (hello) are the same four keys. Shift twice, and the gibberish is fixed.</span>
+        <button class="demo-toggle" id="demoToggle" type="button">Pause demo</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band community" id="community">
+  <div class="wrap">
+    <h2>KeyClarify is free for everyone</h2>
+    <p class="section-intro prose">KeyClarify was built from the start for people who find typing harder, too: people with low vision, deaf people, and anyone for whom every keystroke takes effort. So that everyone who needs it can simply download it, we decided it is free for everyone. It is not a promotion and not a limited period.</p>
+    <p class="trust"><b>No license, nothing to declare.</b> Download, open, and it works.</p>
+    <div class="community-grid">
+      <dl class="clauses">
+        <div><dt>Who can use it</dt><dd>Anyone, at home, at work or in a nonprofit. People with disabilities don't need to ask for anything special: the full software is already open to you.</dd></div>
+        <div><dt>What it costs</dt><dd>Nothing, forever. Every feature, no expiry date, no credit card.</dd></div>
+        <div><dt>What we know about you</dt><dd>Nothing. We don't ask for a name, an email or details about a disability, and the software never connects to the internet.</dd></div>
+        <div><dt>Got an "accessibility license" in an earlier version?</dt><dd>There is nothing to do. After updating, the software keeps working, free, just as before.</dd></div>
+      </dl>
+      <div class="claim" id="free-accessibility">
+        <h3>How to start</h3>
+        <ol class="steps">
+          <li><span><a href="#download">Download KeyClarify</a> for Windows or Mac.</span></li>
+          <li><span>Open the file. <a href="#install">Installing</a> takes a minute.</span></li>
+          <li><span>Type. That's it, no license and no sign-up.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="pass-on prose">Know someone it could help? A family member, a coworker, a nonprofit or an organization that supports people with disabilities: <a href="#share">send them this page</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Two things, and both happen on their own</h2>
+    <p class="section-intro prose">For everyone who types in more than one language every day, on Windows and Mac.</p>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3>Hear which language the keyboard is in, from the first character</h3>
+        <p class="muted">The moment you switch languages, or on the first character after a minute of quiet, a voice says the language name, such as "English". Instead of typing a whole paragraph and finding out it is gibberish, you know right away. While you type normally, it stays quiet.</p>
+        <p class="muted">Prefer a beep? You can choose it instead of the voice, or mute it completely.</p>
+      </div>
+      <div class="tile voices" aria-label="The sounds for each language">
+        <div class="voice en"><b>English</b><span>or two beeps</span></div>
+        <div class="voice he"><b>Any other language</b><span>its name, or one beep</span></div>
+      </div>
+    </div>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3><kbd>Shift</kbd> twice fixes the gibberish</h3>
+        <p class="muted">Typed "akuo" when you meant the Hebrew "שלום"? Two quick presses on Shift replace it, switch the keyboard to Hebrew, and you carry on exactly where you stopped. It works the same between any two keyboard languages. You can also select old text and fix it.</p>
+        <p class="muted">With a whole sentence the saving only grows: the fix always stays 2 keystrokes.</p>
+      </div>
+      <div class="tile compare" aria-label="Keystrokes needed to fix a four-letter word">
+        <div>
+          <div class="bar-label"><span>By hand: 4 deletes, switch language, 4 letters</span><b>10 keystrokes</b></div>
+          <div class="bar"><i style="width:100%;background:#9aa1ad"></i></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>With KeyClarify: Shift twice</span><b style="color:var(--he)">2 keystrokes</b></div>
+          <div class="bar"><i style="width:20%;background:var(--he)"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-item">
+      <div class="prose">
+        <h3>Every keyboard language, in every program</h3>
+        <p class="muted">English, Hebrew, Arabic, Russian, Spanish, French and every other language installed on your computer. No settings.</p>
+        <p class="apps">Works in Word, WhatsApp, Chrome, Outlook and most text boxes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="accessibility">
+  <div class="wrap">
+    <h2>Especially helpful for people with low vision, deaf people, and anyone for whom typing takes effort</h2>
+    <p class="section-intro prose">KeyClarify doesn't make you look at the tiny language indicator next to the clock. You can hear the language, see it in large, or simply fix the text afterwards.</p>
+    <div class="audiences">
+      <div>
+        <h3>For deaf and hard-of-hearing people</h3>
+        <p>The icon next to the clock always shows the language, each in its own color: <b style="color:var(--en)">EN</b> in blue, <b style="color:var(--he)">עב</b> (Hebrew) in green, and other languages by their code. With every language switch a large icon pops up for a second and a half, without getting in the way of typing.</p>
+      </div>
+      <div>
+        <h3>For people with low vision</h3>
+        <p>The voice or beep on the first character tells you which language the keyboard is in, without searching for the language indicator next to the clock.</p>
+      </div>
+      <div>
+        <h3>For anyone for whom every keystroke counts</h3>
+        <p>Instead of deleting and retyping, a double Shift fixes it. Fewer keystrokes, less frustration.</p>
+      </div>
+    </div>
+
+    <p class="to-policy"><a href="#community"><b>KeyClarify is free, for everyone, forever.</b></a></p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Installs in a minute, then sits quietly next to the clock</h2>
+    <p class="section-intro prose">No setup wizard, no pop-ups and no bundled extras. The icon sits next to the clock on Windows, or in the menu bar on Mac, and always shows the current language. When idle it uses no CPU at all.</p>
+    <div class="install">
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>Windows</h3>
+        <ol class="steps">
+          <li><div><b>Download and extract</b><p>Extract KeyClarify.exe from the ZIP to any folder. No administrator rights needed.</p></div></li>
+          <li><div><b>Double-click</b><p>If you see "Windows protected your PC", click "More info" and then "Run anyway". This beta is not digitally signed yet.</p></div></li>
+          <li><div><b>Type</b><p>The language icon (EN, or the code of your other language) appears next to the clock. If it is hidden behind the ^ arrow, drag it to the taskbar so it is always visible. Right-click to choose a beep or a voice, gibberish fix, visual alert, or exit.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>Mac</h3>
+        <ol class="steps">
+          <li><div><b>Move to Applications</b><p>Open the ZIP and drag KeyClarify to your Applications folder.</p></div></li>
+          <li><div><b>Open it the first time</b><p>If Apple warns you: System Settings, Privacy & Security, scroll down and click "Open Anyway".</p></div></li>
+          <li><div><b>Allow two permissions</b><p>In Privacy & Security, turn KeyClarify on under "Input Monitoring" and "Accessibility", then quit and reopen it.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What you type stays with you</h2>
+      <p class="muted">No typing history, no servers, no cloud. KeyClarify keeps in memory only the keys since your last pause, so it can fix them, and erases them after a minute without typing, when you switch windows, click the mouse or press Enter.</p>
+    </div>
+    <ul class="facts">
+      <li>Never connects to the internet</li>
+      <li>No keystroke is saved to disk</li>
+      <li>Erased from memory after a minute</li>
+      <li>No ads, no tracking</li>
+    </ul>
+    <p style="margin-top:28px"><a href="privacy.html">Read the full privacy policy</a></p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>When exactly does the alert sound?</summary><p>When the software starts, and in two more cases: (1) the moment the language changes, with your keyboard shortcut (such as Alt+Shift) or after a gibberish fix. Switching to another program or opening a file or folder plays nothing, but if the language there is different, the first character you type will announce it. (2) On the first character after a minute without typing and without an alert, as a reminder. While you type normally, even with short pauses, KeyClarify stays quiet. By default a voice says the language name. You can choose a beep instead: English = two beeps, every other language = one beep. For deaf users there is a visual alert.</p></details>
+      <details><summary>How does the double-Shift fix work?</summary><p>If you typed in one layout when you meant another (for example "akuo" instead of the Hebrew "שלום"), a quick double press on Shift deletes what you typed since your last pause, types it again in the right language and switches the keyboard. For older text: select it and press Shift twice. With more than two languages, each double press moves to the next language.</p></details>
+      <details><summary>Does the software save passwords or messages I type?</summary><p>No. KeyClarify keeps no typing history, never writes keystrokes to disk and never connects to the internet. Only the keys since your last pause are held in memory, so they can be fixed, and they are erased after a minute without typing, when you switch windows, click the mouse or press Enter.</p></details>
+      <details><summary>My antivirus or Windows shows a warning. Is it safe?</summary><p>The software reads the keyboard to detect the language, so security tools may be suspicious of it. The beta is not digitally signed yet, so Windows and Mac show a warning the first time you open it. The source code is public, and the final version will be signed.</p></details>
+      <details><summary>Where doesn't the fix work?</summary><p>In programs running as administrator (Windows). In programs that complete text automatically, such as closing brackets in code editors, check the result. You can always undo with Ctrl+Z or Cmd+Z.</p></details>
+      <details><summary>How much does it cost?</summary><p>Nothing. KeyClarify is free for everyone, with no trial, no license and no sign-up. The version you download has no lock, and it will keep working for free. People with disabilities don't need to request or declare anything.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Windows: right-click the icon, Exit, and delete KeyClarify.exe. Mac: click the icon in the menu bar, Exit, and move KeyClarify to the Trash.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="code-signing">
+  <div class="wrap prose">
+    <h2>Code signing policy</h2>
+    <p class="muted">The downloads are built automatically by GitHub Actions from the <a href="https://github.com/guyroeicom-tech/keyclarify-app">open source code</a>. We have applied for free Windows code signing from <a href="https://signpath.org/">SignPath Foundation</a>. Until it is approved, the files are unsigned, so Windows shows a warning the first time you open them.</p>
+    <p class="muted"><b>Committers, reviewers and approvers:</b> <a href="https://github.com/guyroeicom-tech">guyroeicom-tech</a>.</p>
+    <p class="muted"><b>Privacy:</b> This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. <a href="privacy.html">Privacy policy</a>.</p>
+  </div>
+</section>
+
+<section class="band final" id="download">
+  <div class="wrap">
+   <div class="final-grid">
+   <div>
+    <h2>Ready to say goodbye to gibberish?</h2>
+    <p class="muted prose">Free for everyone, no license, no credit card. For Windows and Mac, no internet connection.</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_beta.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.48L10.53 4.45V11.23H3V5.48ZM3 18.52L10.53 19.55V12.77H3V18.52ZM11.77 4.28L21 3V11.23H11.77V4.28ZM11.77 19.72L21 21V12.77H11.77V19.72Z"/></svg>Download for Windows</a>
+      <a class="btn btn-line" href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.06 16.79 19.67 18.15 18.71 19.5ZM14.97 4.88C15.66 4.05 16.12 2.9 15.99 1.75C15 1.79 13.78 2.42 13.09 3.23C12.49 3.93 11.96 5.1 12.11 6.22C13.22 6.31 14.35 5.62 14.97 4.88Z"/></svg>Download for Mac</a>
+    </div>
+    <p class="fine"><a href="https://github.com/guyroeicom-tech/keyclarify/releases/latest/download/KeyClarify_mac_x86_64.zip">Older Mac with an Intel processor? Download the Intel version</a></p>
+   </div>
+   <figure class="noa">
+    <img src="../noa.jpg" width="1100" height="684" alt="Noa, the KeyClarify presenter, smiling at a laptop" loading="lazy" decoding="async">
+    <figcaption>Noa, the face of KeyClarify</figcaption>
+   </figure>
+   </div>
+
+    <div class="share" id="share">
+      <h3>Know someone who keeps typing in the wrong language?</h3>
+      <p class="muted">Share it with them. It takes a second and saves them a lot.</p>
+      <div class="share-buttons">
+        <button id="nativeShare" type="button" hidden>Share</button>
+        <a data-share="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a data-share="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a data-share="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a data-share="telegram" target="_blank" rel="noopener">Telegram</a>
+        <button id="copyLink" type="button"><span aria-live="polite">Copy link</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--ink)">KeyClarify</b> · Keyboard-language alert and gibberish fix. © 2026</span>
+    <nav aria-label="More links">
+      <a href="#community">Free for everyone</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#code-signing">Code signing policy</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify/releases">Releases</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify-app">Open source (MIT)</a>
+      <a href="https://github.com/guyroeicom-tech/keyclarify/issues">Support and feedback</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// remember the language the visitor picked
+document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('kc-lang', a.hreflang); } catch (e) {}
+}));
+
+// share buttons
+(function(){
+  const url = 'https://guyroeicom-tech.github.io/keyclarify/en/';
+  const text = 'KeyClarify: no more typing in the wrong language 🙌 A sound when the keyboard language changes, and Shift twice fixes the gibberish. Windows + Mac, free:';
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  const links = {
+    whatsapp: 'https://wa.me/?text=' + t + '%20' + u,
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+    telegram: 'https://t.me/share/url?url=' + u + '&text=' + t
+  };
+  document.querySelectorAll('[data-share]').forEach(a => a.href = links[a.dataset.share]);
+  const native = document.getElementById('nativeShare');
+  if (navigator.share) {
+    native.hidden = false;
+    native.onclick = () => navigator.share({title: 'KeyClarify', text, url}).catch(() => {});
+  }
+  const copy = document.getElementById('copyLink');
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(url); } catch (e) {
+      const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select();
+      document.execCommand('copy'); i.remove();
+    }
+    copy.firstElementChild.textContent = 'Link copied ✓';
+    setTimeout(() => copy.firstElementChild.textContent = 'Copy link', 2000);
+  };
+})();
+
+// demo: the same keys typed in the wrong layout, then Shift Shift fixes them
+(function(){
+  const out = document.getElementById('out'), field = document.getElementById('field'),
+        said = document.getElementById('said'), shift = document.getElementById('shift'),
+        keys = [...document.querySelectorAll('.key[data-i]')], toggle = document.getElementById('demoToggle');
+  const speaker = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  const say = (lang, word) => { said.className = 'said ' + lang; said.innerHTML = speaker + 'Heard: ' + word; };
+  const showFixed = () => { field.dir = 'rtl'; out.textContent = 'שלום'; keys.forEach(k => k.className = 'key he-on'); say('he', 'עברית'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { showFixed(); toggle.remove(); return; }
+  let paused = false;
+  toggle.onclick = () => { paused = !paused; toggle.textContent = paused ? 'Play demo' : 'Pause demo'; };
+  const wait = async ms => { await new Promise(r => setTimeout(r, ms)); while (paused) await new Promise(r => setTimeout(r, 200)); };
+  const press = async k => { k.classList.add('down'); await wait(110); k.classList.remove('down'); };
+  (async function loop(){
+    for (;;) {
+      field.dir = 'ltr'; out.textContent = ''; said.className = 'said'; said.innerHTML = '&nbsp;';
+      keys.forEach(k => k.className = 'key');
+      await wait(800);
+      for (const [i, c] of [...'akuo'].entries()) {
+        await press(keys[i]); keys[i].classList.add('en-on'); out.textContent += c;
+        if (i === 0) say('en', 'English');
+        await wait(260);
+      }
+      await wait(1000);
+      await press(shift); await wait(90); await press(shift);
+      await wait(150);
+      showFixed();
+      await wait(3200);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
